@@ -1,0 +1,124 @@
+<html>
+<head>
+  <title>My Local AI — Agent</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <div class="ambient">
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+    <div class="blob b3"></div>
+  </div>
+
+  <div class="app">
+   <aside class="sidebar glass">
+      <div class="brand">
+        <div class="sparkle"></div>
+        <h1>My Local AI</h1>
+        <span class="badge">Agent</span>
+      </div>
+
+      <div class="section">
+        <label class="section-title">Connection</label>
+        <div class="status-row">
+          <span id="status-dot" class="dot"></span>
+          <span id="status-text">Checking…</span>
+        </div>
+        <div class="field">
+          <label for="host">API Host</label>
+          <input id="host" type="text" value="http://127.0.0.1:11435"/>
+        </div>
+        <button id="test-btn" class="btn ghost">Test Connection</button>
+      </div>
+
+      <div class="section">
+        <label class="section-title">Model</label>
+        <div class="model-toggle glass-soft" id="model-toggle">
+          <button id="model-prev" class="chip" title="Previous">⟨</button>
+          <div class="model-name" id="model-name">Loading…</div>
+          <button id="model-next" class="chip" title="Next">⟩</button>
+        </div>
+
+        <div class="field">
+          <label for="model-select">All Models</label>
+          <select id="model-select"></select>
+        </div>
+
+        <div class="switch-row">
+          <span>Stream tokens</span>
+          <label class="switch">
+            <input id="stream-toggle" type="checkbox" checked/>
+            <span class="slider ripple"></span>
+          </label>
+        </div>
+
+        <div class="switch-row">
+          <span>Enter = Send</span>
+          <label class="switch">
+            <input id="enter-toggle" type="checkbox" checked/>
+            <span class="slider ripple"></span>
+          </label>
+        </div>
+      </div>
+
+      <div class="section">
+        <label class="section-title">Persona</label>
+        <div class="persona-row">
+          <button class="pill" data-persona="default">Default</button>
+          <button class="pill" data-persona="translator">Translator</button>
+          <button class="pill" data-persona="tutor">Tutor</button>
+        </div>
+      </div>
+
+      <div class="section">
+        <label class="section-title">Export Chat</label>
+        <div class="export-row">
+          <button id="export-json" class="btn ghost">Export JSON</button>
+          <button id="export-doc" class="btn ghost">Export Word (.doc)</button>
+          <button id="export-pdf" class="btn ghost">Export PDF</button>
+        </div>
+      </div>
+
+      <div class="footer">
+        <button id="clear-chat" class="btn danger">Clear Chat</button>
+      </div>
+    </aside>
+
+    
+    <main class="main glass">
+      <header class="topbar">
+        <div class="title">Assistant</div>
+        <div class="pulse" aria-hidden="true"></div>
+      </header>
+
+      <section id="chat" class="chat"></section>
+
+      <form id="composer" class="composer">
+        <textarea id="input" rows="1" placeholder="Type your message… (Shift+Enter for newline)"></textarea>
+        <button id="send" type="submit" class="send-btn">
+          <span class="send-label">Send</span>
+          <span class="send-glow"></span>
+        </button>
+      </form>
+    </main>
+  </div>
+
+  
+  <template id="msg-template">
+    <div class="msg">
+      <div class="bubble">
+        <div class="bubble-actions">
+          <button class="mini export-json" title="Export JSON">JSON</button>
+          <button class="mini export-doc" title="Export Word (.doc)">DOC</button>
+          <button class="mini export-pdf" title="Export PDF">PDF</button>
+        </div>
+        <div class="bubble-content"></div>
+      </div>
+    </div>
+  </template>
+
+  <iframe id="print-frame" style="display:none;"></iframe>
+
+  <script src="script.js"></script>
+</body>
+</html>
